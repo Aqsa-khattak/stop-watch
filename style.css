@@ -1,0 +1,248 @@
+:root {
+  --bg-start: #eef2ff;
+  --bg-end: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --start-bg: #16a34a;
+  --start-hover: #15803d;
+  --pause-bg: #d97706;
+  --pause-hover: #b45309;
+  --lap-bg: #4f46e5;
+  --lap-hover: #4338ca;
+  --reset-bg: #f1f5f9;
+  --reset-hover: #e2e8f0;
+  --reset-text: #334155;
+  --shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top left, var(--bg-start), var(--bg-end));
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.stopwatch-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.card-header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.display-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px 16px 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.time-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(2.4rem, 10vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.time-labels {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  margin-top: 10px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: var(--start-bg);
+  color: #ffffff;
+}
+
+.btn-start:hover:not(:disabled) {
+  background: var(--start-hover);
+}
+
+.btn-pause {
+  background: var(--pause-bg);
+  color: #ffffff;
+}
+
+.btn-pause:hover:not(:disabled) {
+  background: var(--pause-hover);
+}
+
+.btn-lap {
+  background: var(--lap-bg);
+  color: #ffffff;
+}
+
+.btn-lap:hover:not(:disabled) {
+  background: var(--lap-hover);
+}
+
+.btn-reset {
+  background: var(--reset-bg);
+  color: var(--reset-text);
+  border: 1px solid var(--border);
+}
+
+.btn-reset:hover:not(:disabled) {
+  background: var(--reset-hover);
+}
+
+.laps-section {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.laps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.laps-header h2 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lap-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.laps-list {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 2px;
+}
+
+.lap-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.lap-label {
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.lap-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-laps {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  padding: 20px 12px;
+  background: #f8fafc;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+@media (min-width: 440px) {
+  .stopwatch-card {
+    padding: 32px 28px;
+  }
+
+  .controls {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

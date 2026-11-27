@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stopwatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stopwatch-card" aria-label="Stopwatch">
+    <header class="card-header">
+      <span class="badge">⏱️ Stopwatch</span>
+      <h1>Simple Precision Timer</h1>
+      <p class="subtitle">Track elapsed time and record laps easily</p>
+    </header>
+
+    <section class="display-box" aria-live="off">
+      <div id="time-display" class="time-display">00:00.00</div>
+      <div class="time-labels">
+        <span>MIN</span>
+        <span>SEC</span>
+        <span>CS</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Stopwatch controls">
+      <button id="start-btn" class="btn btn-start" type="button">Start</button>
+      <button id="pause-btn" class="btn btn-pause" type="button" disabled>Pause</button>
+      <button id="lap-btn" class="btn btn-lap" type="button" disabled>Lap</button>
+      <button id="reset-btn" class="btn btn-reset" type="button" disabled>Reset</button>
+    </section>
+
+    <section class="laps-section" aria-label="Recorded laps">
+      <div class="laps-header">
+        <h2>Laps</h2>
+        <span id="lap-count" class="lap-count">0 laps</span>
+      </div>
+      <ul id="laps-list" class="laps-list">
+        <li class="empty-laps">No laps recorded yet. Press <strong>Lap</strong> while running.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
